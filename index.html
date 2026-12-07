@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ro" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AlgoLab — Algoritmi Fundamentali (Cursurile 1–8)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="6" cy="6" r="3"></circle>
+              <circle cx="18" cy="6" r="3"></circle>
+              <circle cx="12" cy="18" r="3"></circle>
+              <line x1="8.5" y1="7.5" x2="10.5" y2="15.5"></line>
+              <line x1="15.5" y1="7.5" x2="13.5" y2="15.5"></line>
+              <line x1="9" y1="6" x2="15" y2="6"></line>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">AlgoLab</div>
+            <div class="brand-sub">Algoritmi Fundamentali</div>
+          </div>
+        </div>
+        <button class="icon-btn mobile-close" id="closeSidebarBtn" aria-label="Închide meniul">✕</button>
+      </div>
+
+      <nav class="nav-section">
+        <div class="nav-label">Programa Cursurilor 1–8</div>
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">🏠</span>
+          <span>Tablou de bord</span>
+        </button>
+        <button class="nav-item" data-view="lessons">
+          <span class="nav-icon">📚</span>
+          <span>Lecții (Curs 1–8)</span>
+        </button>
+        <button class="nav-item" data-view="lab">
+          <span class="nav-icon">🧪</span>
+          <span>Laborator Curs 1–7</span>
+        </button>
+        <button class="nav-item" data-view="sort">
+          <span class="nav-icon">📊</span>
+          <span>Sortări &amp; Binară</span>
+        </button>
+        <button class="nav-item" data-view="efficiency">
+          <span class="nav-icon">⏱️</span>
+          <span>Eficiență &amp; Master</span>
+        </button>
+        <button class="nav-item" data-view="quiz">
+          <span class="nav-icon">🎯</span>
+          <span>Teste Grilă Oficiale</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="progress-mini">
+          <div class="progress-mini-header">
+            <span>Progres cursuri</span>
+            <strong id="sidebarProgressPct">0%</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="sidebarProgressBar" style="width: 0%"></div>
+          </div>
+          <div class="progress-mini-sub" id="sidebarProgressText">0 / 8 cursuri parcurse</div>
+        </div>
+        <button class="theme-toggle" id="themeToggleBtn" title="Schimbă tema">
+          <span id="themeIcon">☀️</span>
+          <span id="themeLabel">Mod luminos</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu-btn" id="openSidebarBtn" aria-label="Deschide meniul">☰</button>
+          <div>
+            <h1 class="page-title" id="pageTitle">Tablou de bord</h1>
+            <p class="page-subtitle" id="pageSubtitle">Aplicație construită după cursurile 1–6 de Algoritmi Fundamentali (Pseudocod &amp; Python)</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="stat-pill" title="Întrebări grilă rezolvate corect">
+            <span>🎯</span>
+            <span id="topbarQuizScore">0 / 51 grile</span>
+          </div>
+          <div class="stat-pill" title="Cursuri marcate ca parcurse">
+            <span>✅</span>
+            <span id="topbarLearnedCount">0 / 8 cursuri</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="content" id="mainContent">
+        <section class="view active" id="view-dashboard"></section>
+        <section class="view" id="view-lessons"></section>
+        <section class="view" id="view-lab"></section>
+        <section class="view" id="view-sort"></section>
+        <section class="view" id="view-efficiency"></section>
+        <section class="view" id="view-quiz"></section>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Scripts (funcționează direct din index.html fără server) -->
+  <script src="js/data/courses.js"></script>
+  <script src="js/data/quizzes.js"></script>
+  <script src="js/engines/labEngine.js"></script>
+  <script src="js/engines/sortEngine.js"></script>
+  <script src="js/ui/labView.js"></script>
+  <script src="js/ui/sortView.js"></script>
+  <script src="js/ui/quizView.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
